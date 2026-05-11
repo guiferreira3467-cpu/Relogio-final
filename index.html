@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Relógio Digital</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;500;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Open Sans', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(120deg,#ff8c00,#003366);
+    overflow:hidden;
+}
+
+/* CORAÇÕES NO FUNDO */
+.coracoes{
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:0;
+}
+
+.coracoes span{
+    position:absolute;
+    bottom:-50px;
+    color:rgba(255,255,255,0.3);
+    font-size:20px;
+    animation:subir 10s linear infinite;
+}
+
+@keyframes subir{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:25px;
+}
+
+/* RELÓGIO */
+.relogio{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.relogio div{
+    width:150px;
+    height:150px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(10px);
+
+    border-radius:20px;
+
+    color:white;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,0.3),
+    inset 0 0 15px rgba(255,255,255,0.1);
+
+    transition:0.3s;
+}
+
+.relogio div:hover{
+    transform:translateY(-5px) scale(1.03);
+}
+
+.numero{
+    font-size:60px;
+    font-weight:800;
+}
+
+.tempo{
+    font-size:13px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+/* DATA */
+.data-estilo{
+    padding:15px 40px;
+    border-radius:50px;
+
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+
+    color:white;
+    font-size:1.1rem;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* ASSINATURA */
+.assinatura{
+    position:fixed;
+    bottom:20px;
+    left:20px;
+
+    font-family:'Brush Script MT',cursive;
+    font-size:28px;
+
+    color:white;
+
+    opacity:0.8;
+
+    text-shadow:
+    0 0 10px rgba(255,255,255,0.8),
+    0 0 20px rgba(255,255,255,0.5);
+
+    animation:brilho 2s infinite alternate;
+}
+
+@keyframes brilho{
+    from{
+        opacity:0.5;
+    }
+    to{
+        opacity:1;
+    }
+}
+
+/* RESPONSIVO */
+@media(max-width:600px){
+
+    .relogio div{
+        width:100px;
+        height:100px;
+    }
+
+    .numero{
+        font-size:40px;
+    }
+
+    .tempo{
+        font-size:10px;
+    }
+
+    .assinatura{
+        font-size:22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CORAÇÕES -->
+<div class="coracoes">
+    <span style="left:5%; animation-duration:8s;">.</span>
+    <span style="left:15%; animation-duration:12s;">.</span>
+    <span style="left:30%; animation-duration:10s;">.</span>
+    <span style="left:45%; animation-duration:14s;">.</span>
+    <span style="left:60%; animation-duration:9s;">.</span>
+    <span style="left:75%; animation-duration:13s;">.</span>
+    <span style="left:90%; animation-duration:11s;">.</span>
+</div>
+
+<div class="container">
+
+    <div class="relogio">
+
+        <div>
+            <span id="horas" class="numero">00</span>
+            <span class="tempo">Horas</span>
+        </div>
+
+        <div>
+            <span id="minutos" class="numero">00</span>
+            <span class="tempo">Minutos</span>
+        </div>
+
+        <div>
+            <span id="segundos" class="numero">00</span>
+            <span class="tempo">Segundos</span>
+        </div>
+
+    </div>
+
+    <div id="data-caixa" class="data-estilo"></div>
+
+</div>
+
+<div class="assinatura">
+    Guilherme Ferreira Freitas
+</div>
+
+<script>
+const horas = document.getElementById('horas');
+const minutos = document.getElementById('minutos');
+const segundos = document.getElementById('segundos');
+const dataCaixa = document.getElementById('data-caixa');
+
+function atualizarRelogio() {
+
+    let dateToday = new Date();
+
+    let hr = dateToday.getHours();
+    let min = dateToday.getMinutes();
+    let s = dateToday.getSeconds();
+
+    if (hr < 10) hr = '0' + hr;
+    if (min < 10) min = '0' + min;
+    if (s < 10) s = '0' + s;
+
+    horas.textContent = hr;
+    minutos.textContent = min;
+    segundos.textContent = s;
+}
+
+setInterval(atualizarRelogio, 1000);
+
+function mostrarData() {
+
+    const hoje = new Date();
+
+    const opcoes = {
+        weekday:'long',
+        day:'numeric',
+        month:'long',
+        year:'numeric'
+    };
+
+    dataCaixa.textContent =
+        hoje.toLocaleDateString('pt-BR', opcoes);
+}
+
+mostrarData();
+atualizarRelogio();
+</script>
+
+</body>
+</html>
